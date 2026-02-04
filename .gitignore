@@ -1,0 +1,22 @@
+# Environment
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# Go
+go.sum
+*.exe
+*.out
+*.test
+
+# Logs
+*.log
+
+# Docker
+docker-data/

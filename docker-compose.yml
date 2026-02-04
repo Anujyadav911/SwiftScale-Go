@@ -1,0 +1,25 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: flash-sale-db
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: flash_sale
+    ports:
+      - "3310:3306"
+    volumes:
+      - ./init.sql/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: flash-sale-mq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: flash
+      RABBITMQ_DEFAULT_PASS: flash123
+
+networks:
+  default:
+    name: flash-sale-network
